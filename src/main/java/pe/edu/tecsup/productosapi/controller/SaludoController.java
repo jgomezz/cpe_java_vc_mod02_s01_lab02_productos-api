@@ -2,11 +2,13 @@ package pe.edu.tecsup.productosapi.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
 @RestController
+@RequestMapping("/api")
 public class SaludoController {
 
 
@@ -15,5 +17,9 @@ public class SaludoController {
         return Map.of("saludo", "Hola, " + nombre);
     }
 
+    @GetMapping("/saludo2/{nombre}")
+    public String saludar2(@PathVariable String nombre) {
+        return "Hola, " + nombre;
+    }
 
 }
