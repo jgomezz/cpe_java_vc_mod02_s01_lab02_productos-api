@@ -3,6 +3,8 @@ package pe.edu.tecsup.productosapi.repository;
 import org.springframework.stereotype.Repository;
 import pe.edu.tecsup.productosapi.model.Producto;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
@@ -27,5 +29,14 @@ public class ProductoRepository {
         datos.put(producto.getId(), producto);
         return producto;
     }
+
+    /**
+     *
+     * @return
+     */
+    public List<Producto> findAll() {
+        return new ArrayList<>(datos.values());
+    }
+
 
 }

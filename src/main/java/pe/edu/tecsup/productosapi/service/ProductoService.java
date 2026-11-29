@@ -8,6 +8,8 @@ import pe.edu.tecsup.productosapi.mapper.ProductoMapper;
 import pe.edu.tecsup.productosapi.model.Producto;
 import pe.edu.tecsup.productosapi.repository.ProductoRepository;
 
+import java.util.List;
+
 @RequiredArgsConstructor
 @Service
 public class ProductoService {
@@ -30,5 +32,17 @@ public class ProductoService {
         Producto producto = mapper.toEntity(request);
         return mapper.toResponse(repository.save(producto));
     }
+
+    /**
+     * Lista todos los productos disponibles en el repositorio
+     * @return
+     */
+    public List<ProductoResponse> listar() {
+        return repository.findAll().stream()
+                .map(mapper::toResponse)
+                .toList();
+    }
+
+
 
 }
