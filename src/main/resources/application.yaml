@@ -1,3 +1,10 @@
 spring:
   application:
     name: cpe_java_vc_mod02_s01_lab02_productos-api
+  web:
+    error:
+      include-message: always
+logging:
+  level:
+    root: INFO
+    pe.edu.tecsup.productosapi: DEBUG

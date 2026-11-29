@@ -1,6 +1,7 @@
 package pe.edu.tecsup.productosapi.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -12,6 +13,7 @@ import pe.edu.tecsup.productosapi.repository.ProductoRepository;
 
 import java.util.List;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class ProductoService {
@@ -19,11 +21,6 @@ public class ProductoService {
     private final ProductoRepository repository;
     private final ProductoMapper mapper;
 
-  /*  public ProductoService(ProductoRepository repository, ProductoMapper mapper) {
-        this.repository = repository;
-        this.mapper = mapper;
-    }
-*/
     /**
      * Crea un nuevo producto a partir de la solicitud proporcionada
      *
@@ -32,7 +29,11 @@ public class ProductoService {
      */
     public ProductoResponse crear(ProductoRequest request) {
         Producto producto = mapper.toEntity(request);
-        return mapper.toResponse(repository.save(producto));
+
+        Producto guardado = repository.save(producto);
+        log.info("Producto creado: {}", guardado);
+
+        return mapper.toResponse(guardado);
     }
 
     /**
@@ -40,16 +41,27 @@ public class ProductoService {
      * @return
      */
     public List<ProductoResponse> listar() {
+        log.debug("Listando productos");
         return repository.findAll().stream()
                 .map(mapper::toResponse)
                 .toList();
     }
 
+    /**
+     * Busca un producto por su ID
+     *
+     * @param id
+     * @return
+     */
     public ProductoResponse buscar(Long id) {
         return repository.findById(id)
                 .map(mapper::toResponse)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Producto no encontrado"));
+                .orElseThrow(() -> {
+                    log.warn("Producto {} no encontrado", id);
+                    return new ResponseStatusException(
+                            HttpStatus.NOT_FOUND, "Producto no encontrado");
+                });
+
     }
 
 
