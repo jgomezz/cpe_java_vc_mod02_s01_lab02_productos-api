@@ -1,4 +1,32 @@
 package pe.edu.tecsup.productosapi.service;
 
+import org.springframework.stereotype.Service;
+import pe.edu.tecsup.productosapi.dto.ProductoRequest;
+import pe.edu.tecsup.productosapi.dto.ProductoResponse;
+import pe.edu.tecsup.productosapi.mapper.ProductoMapper;
+import pe.edu.tecsup.productosapi.model.Producto;
+import pe.edu.tecsup.productosapi.repository.ProductoRepository;
+
+@Service
 public class ProductoService {
+
+    private final ProductoRepository repository;
+    private final ProductoMapper mapper;
+
+    public ProductoService(ProductoRepository repository, ProductoMapper mapper) {
+        this.repository = repository;
+        this.mapper = mapper;
+    }
+
+    /**
+     * Crea un nuevo producto a partir de la solicitud proporcionada
+     *
+     * @param request la solicitud que contiene los datos del producto a crear
+     * @return la respuesta que contiene los datos del producto creado
+     */
+    public ProductoResponse crear(ProductoRequest request) {
+        Producto producto = mapper.toEntity(request);
+        return mapper.toResponse(repository.save(producto));
+    }
+
 }
