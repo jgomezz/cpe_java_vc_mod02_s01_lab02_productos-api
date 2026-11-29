@@ -1,7 +1,9 @@
 package pe.edu.tecsup.productosapi.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import pe.edu.tecsup.productosapi.dto.ProductoRequest;
 import pe.edu.tecsup.productosapi.dto.ProductoResponse;
 import pe.edu.tecsup.productosapi.mapper.ProductoMapper;
@@ -41,6 +43,13 @@ public class ProductoService {
         return repository.findAll().stream()
                 .map(mapper::toResponse)
                 .toList();
+    }
+
+    public ProductoResponse buscar(Long id) {
+        return repository.findById(id)
+                .map(mapper::toResponse)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Producto no encontrado"));
     }
 
 

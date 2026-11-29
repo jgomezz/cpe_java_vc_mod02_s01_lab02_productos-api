@@ -35,6 +35,7 @@ public class ProductoController {
 
     /**
      * Lista todos los productos disponibles en el repositorio
+     *
      * @return
      */
     @GetMapping
@@ -42,4 +43,16 @@ public class ProductoController {
         return service.listar();
     }
 
+
+    /**
+     * Busca un producto por su ID
+     *
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    public ProductoResponse buscar(@PathVariable Long id) {
+        return service.buscar(id);
+
+    }
 }

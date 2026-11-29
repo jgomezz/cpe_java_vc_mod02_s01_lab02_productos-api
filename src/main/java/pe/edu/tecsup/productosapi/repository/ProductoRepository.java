@@ -6,6 +6,7 @@ import pe.edu.tecsup.productosapi.model.Producto;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -38,5 +39,16 @@ public class ProductoRepository {
         return new ArrayList<>(datos.values());
     }
 
+    public Optional<Producto> findById(Long id) {
+        return Optional.ofNullable(datos.get(id));
+    }
+
+    public boolean existsById(Long id) {
+        return datos.containsKey(id);
+    }
+
+    public void deleteById(Long id) {
+        datos.remove(id);
+    }
 
 }
