@@ -1,6 +1,7 @@
 package pe.edu.tecsup.productosapi.controller;
 
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -12,14 +13,11 @@ import pe.edu.tecsup.productosapi.service.ProductoService;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/productos")
 public class ProductoController {
 
     private final ProductoService service;
-
-    public ProductoController(ProductoService service) {
-        this.service = service;
-    }
 
     /**
      * Crea un nuevo producto a partir de la solicitud proporcionada
