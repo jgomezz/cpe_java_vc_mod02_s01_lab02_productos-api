@@ -8,8 +8,7 @@ Proyecto de API REST con Spring Boot 4.1, Java 21 y Maven.
 - Las respuestas usan los records ProductoRequest y ProductoResponse.
 
 ## Convenciones
-- Lombok: @Getter y @Setter en la entidad; @RequiredArgsConstructor para la
-- Todas las inyecciones se hacen por constructor.
+- Lombok: @Getter y @Setter en la entidad; @RequiredArgsConstructor para las inyecciones por constructor.
 - MapStruct para convertir entre la entidad y los DTO.
 - Validaciones con Bean Validation y @Valid.
 - Errores con ResponseStatusException.
