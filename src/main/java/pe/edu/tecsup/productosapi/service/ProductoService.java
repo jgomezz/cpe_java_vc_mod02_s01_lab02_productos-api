@@ -2,6 +2,8 @@ package pe.edu.tecsup.productosapi.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,14 +51,13 @@ public class ProductoService {
     }
 
     /**
-     * Lista todos los productos disponibles en el repositorio
+     * Lista los productos paginados disponibles en el repositorio
+     * @param pageable
      * @return
      */
-    public List<ProductoResponse> listar() {
-        log.debug("Listando productos");
-        return repository.findAll().stream()
-                .map(mapper::toResponse)
-                .toList();
+    public Page<ProductoResponse> listar(Pageable pageable) {
+        log.debug("Listando productos, página {}", pageable.getPageNumber());
+        return repository.findAll(pageable).map(mapper::toResponse);
     }
 
     /**
