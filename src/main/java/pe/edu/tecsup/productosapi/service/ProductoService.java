@@ -32,6 +32,7 @@ public class ProductoService {
      * @param request la solicitud que contiene los datos del producto a crear
      * @return la respuesta que contiene los datos del producto creado
      */
+    @Transactional
     public ProductoResponse crear(ProductoRequest request) {
 
         Categoria categoria = categoriaRepository.findById(request.categoriaId())
@@ -82,6 +83,7 @@ public class ProductoService {
      * @param request los nuevos datos del producto
      * @return la respuesta con los datos del producto actualizado
      */
+    @Transactional
     public ProductoResponse actualizar(Long id, ProductoRequest request) {
         Producto producto = repository.findById(id)
                 .orElseThrow(() -> {
