@@ -7,7 +7,7 @@
   },
   "item": [
     {
-      "name": "1. Crear",
+      "name": "1. Crear producto",
       "request": {
         "method": "POST",
         "header": [],
@@ -36,7 +36,7 @@
       "response": []
     },
     {
-      "name": "2. Listar",
+      "name": "2.1. Listar productos",
       "request": {
         "method": "GET",
         "header": [],
@@ -65,7 +65,42 @@
       "response": []
     },
     {
-      "name": "2. Listar  página 2",
+      "name": "2.3. Listar productos : tamaño pag.",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Laptop Lenovo\",\n  \"precio\": 3499.90,\n  \"stock\": 10\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/productos?size=3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "productos"
+          ],
+          "query": [
+            {
+              "key": "size",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2.2. Listar productos : nro. pag.",
       "request": {
         "method": "GET",
         "header": [],
@@ -100,7 +135,7 @@
       "response": []
     },
     {
-      "name": "3. Actualizar",
+      "name": "3. Actualizar producto",
       "request": {
         "method": "PUT",
         "header": [],
