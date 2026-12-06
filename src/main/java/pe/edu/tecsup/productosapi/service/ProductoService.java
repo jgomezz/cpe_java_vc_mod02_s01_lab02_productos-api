@@ -55,9 +55,20 @@ public class ProductoService {
      * @param pageable
      * @return
      */
-    public Page<ProductoResponse> listar(Pageable pageable) {
+    public Page<ProductoResponse> listar(String nombre, Long categoriaId, Pageable pageable) {
         log.debug("Listando productos, página {}", pageable.getPageNumber());
-        return repository.findAll(pageable).map(mapper::toResponse);
+
+        Page<Producto> pagina;
+
+        if (nombre != null && !nombre.isBlank()) {
+            pagina = repository.findByNombreContainingIgnoreCase(nombre, pageable);
+        } else if (categoriaId != null) {
+            pagina = repository.findByCategoriaId(categoriaId, pageable);
+        } else {
+            pagina = repository.findAll(pageable);
+        }
+
+        return pagina.map(mapper::toResponse);
     }
 
     /**

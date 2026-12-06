@@ -13,4 +13,11 @@ public interface ProductoRepository  extends JpaRepository<Producto, Long> {
     @Override
     @EntityGraph(attributePaths = "categoria")
     Page<Producto> findAll(Pageable pageable);
+
+    @EntityGraph(attributePaths = "categoria")
+    Page<Producto> findByNombreContainingIgnoreCase(String nombre, Pageable pageable);
+
+    @EntityGraph(attributePaths = "categoria")
+    Page<Producto> findByCategoriaId(Long categoriaId, Pageable pageable);
+
 }

@@ -41,8 +41,11 @@ public class ProductoController {
      * @return
      */
     @GetMapping
-    public Page<ProductoResponse> listar(@PageableDefault(size = 5, sort = "nombre") Pageable pageable) {
-        return service.listar(pageable);
+    public Page<ProductoResponse> listar(
+            @RequestParam(required = false) String nombre,
+            @RequestParam(required = false) Long categoriaId,
+            @PageableDefault(size = 5, sort = "nombre") Pageable pageable) {
+        return service.listar(nombre, categoriaId, pageable);
     }
 
 
