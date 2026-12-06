@@ -13,7 +13,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nombre\": \"Laptop Lenovo\",\n  \"precio\": 3499.90,\n  \"stock\": 10\n}\n",
+          "raw": "{\n  \"nombre\": \"Laptop Dell Inspiron\",\n  \"precio\": 3299.00,\n  \"stock\": 8,\n  \"categoriaId\":1\n\n}\n",
           "options": {
             "raw": {
               "language": "json"
@@ -38,7 +38,7 @@
     {
       "name": "2. Listar",
       "request": {
-        "method": "POST",
+        "method": "GET",
         "header": [],
         "body": {
           "mode": "raw",
@@ -71,7 +71,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nombre\": \"Laptop Lenovo - Update 2\",\n  \"precio\": 3499.90,\n  \"stock\": 10\n}\n",
+          "raw": "{\n  \"nombre\": \"Laptop Dell Inspiron - Update 2\",\n  \"precio\": 3499.90,\n  \"stock\": 10,\n  \"categoriaId\":1\n}\n",
           "options": {
             "raw": {
               "language": "json"
@@ -79,7 +79,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:8080/api/productos/1",
+          "raw": "http://localhost:8080/api/productos/9",
           "protocol": "http",
           "host": [
             "localhost"
@@ -88,7 +88,7 @@
           "path": [
             "api",
             "productos",
-            "1"
+            "9"
           ]
         }
       },
