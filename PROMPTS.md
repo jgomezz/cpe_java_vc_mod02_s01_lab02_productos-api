@@ -1,0 +1,14 @@
+# Prompt usado en el taller del curso de Java Backend en Tecsup
+
+## Prompt 1
+```
+Lee el archivo PROYECTO.md donde se definen la caracteristica del proyecto, esta información se debe usar en todas las conversaciones futuras de este
+proyecto. Despueés de leer el archivo, hazme un resumen de las "Reglas de trabajo"
+```
+
+## Prompt 2
+```
+Implementar el endpoint PUT /api/productos/{id} para actualizar un producto. Debe recibir un                                                                                         
+ProductoRequest validado con @Valid, responder 404 si el id no existe y devolver 200 con el ProductoResponse actualizado. Indicame los pasos a seguir y los codigos que debo         
+agregar. Recuerda no hacer ningun cambio en el proyecto sin mi autorizacion  
+```
