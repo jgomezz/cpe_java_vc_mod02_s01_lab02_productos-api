@@ -7,7 +7,7 @@
   },
   "item": [
     {
-      "name": "Crear",
+      "name": "1. Crear",
       "request": {
         "method": "POST",
         "header": [],
@@ -36,7 +36,7 @@
       "response": []
     },
     {
-      "name": "Listar",
+      "name": "2. Listar",
       "request": {
         "method": "POST",
         "header": [],
@@ -59,6 +59,36 @@
           "path": [
             "api",
             "productos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Actualizar",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Laptop Lenovo - Update 2\",\n  \"precio\": 3499.90,\n  \"stock\": 10\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/productos/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "productos",
+            "1"
           ]
         }
       },

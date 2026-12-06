@@ -1,6 +1,7 @@
 package pe.edu.tecsup.productosapi.controller;
 
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -52,5 +53,18 @@ public class ProductoController {
     public ProductoResponse buscar(@PathVariable Long id) {
         return service.buscar(id);
 
+    }
+
+    /**
+     * Actualiza un producto existente
+     *
+     * @param id      el ID del producto a actualizar
+     * @param request la solicitud con los nuevos datos
+     * @return 200 con el producto actualizado, 404 si no existe
+     */
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductoResponse> actualizar(@PathVariable Long id,
+                                                       @Valid @RequestBody ProductoRequest request) {
+        return ResponseEntity.ok(service.actualizar(id, request));
     }
 }

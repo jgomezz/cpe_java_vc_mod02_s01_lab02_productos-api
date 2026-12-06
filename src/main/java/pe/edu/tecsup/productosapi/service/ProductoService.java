@@ -64,6 +64,26 @@ public class ProductoService {
 
     }
 
+    /**
+     * Actualiza un producto existente
+     *
+     * @param id      el ID del producto a actualizar
+     * @param request los nuevos datos del producto
+     * @return la respuesta con los datos del producto actualizado
+     */
+    public ProductoResponse actualizar(Long id, ProductoRequest request) {
+        Producto producto = repository.findById(id)
+                .orElseThrow(() -> {
+                    log.warn("Producto {} no encontrado para actualizar", id);
+                    return new ResponseStatusException(
+                            HttpStatus.NOT_FOUND, "Producto no encontrado");
+                });
 
+        mapper.updateEntity(request, producto);
+        Producto actualizado = repository.save(producto);
+        log.info("Producto actualizado: {}", actualizado.getId());
+
+        return mapper.toResponse(actualizado);
+    }
 
 }

@@ -3,6 +3,7 @@ package pe.edu.tecsup.productosapi.mapper;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 import pe.edu.tecsup.productosapi.dto.ProductoRequest;
 import pe.edu.tecsup.productosapi.dto.ProductoResponse;
 import pe.edu.tecsup.productosapi.model.Producto;
@@ -26,5 +27,14 @@ public interface ProductoMapper {
      * @return el objeto ProductoResponse resultante
      */
     ProductoResponse toResponse(Producto producto);
+
+    /**
+     * Copia los datos de ProductoRequest sobre un Producto existente
+     *
+     * @param request  los nuevos datos
+     * @param producto la entidad a actualizar
+     */
+    @Mapping(target = "id", ignore = true)
+    void updateEntity(ProductoRequest request, @MappingTarget Producto producto);
 
 }
