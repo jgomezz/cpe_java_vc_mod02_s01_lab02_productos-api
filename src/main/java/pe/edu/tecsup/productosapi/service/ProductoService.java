@@ -4,11 +4,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import pe.edu.tecsup.productosapi.dto.ProductoRequest;
 import pe.edu.tecsup.productosapi.dto.ProductoResponse;
 import pe.edu.tecsup.productosapi.mapper.ProductoMapper;
+import pe.edu.tecsup.productosapi.model.Categoria;
 import pe.edu.tecsup.productosapi.model.Producto;
+import pe.edu.tecsup.productosapi.repository.CategoriaRepository;
 import pe.edu.tecsup.productosapi.repository.ProductoRepository;
 
 import java.util.List;
@@ -16,9 +19,11 @@ import java.util.List;
 @Slf4j
 @RequiredArgsConstructor
 @Service
+@Transactional(readOnly = true)
 public class ProductoService {
 
     private final ProductoRepository repository;
+    private final CategoriaRepository categoriaRepository;
     private final ProductoMapper mapper;
 
     /**
@@ -28,7 +33,13 @@ public class ProductoService {
      * @return la respuesta que contiene los datos del producto creado
      */
     public ProductoResponse crear(ProductoRequest request) {
+
+        Categoria categoria = categoriaRepository.findById(request.categoriaId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Categoría no encontrada"));
+
         Producto producto = mapper.toEntity(request);
+        producto.setCategoria(categoria);
 
         Producto guardado = repository.save(producto);
         log.info("Producto creado: {}", guardado);
