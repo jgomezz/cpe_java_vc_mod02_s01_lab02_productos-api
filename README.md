@@ -1,6 +1,9 @@
-## Ejercicio 01
+# Proceso de instalación de MySQL en Ubuntu 22.04
 
 
-- Crear un servicio rest para sumar 2 números, se enviaan de esta manera 
-  - http://localhost:8080/api/operaciones/sumar/4/3
-El resultado debe devolver 5
+## Crear base de datos y usuario
+```
+CREATE DATABASE tiendavc CHARACTER SET utf8mb4;
+CREATE USER 'tiendavc'@'localhost' IDENTIFIED BY 'tiendavc123';
+GRANT ALL PRIVILEGES ON tiendavc.* TO 'tiendavc'@'localhost';
+```
