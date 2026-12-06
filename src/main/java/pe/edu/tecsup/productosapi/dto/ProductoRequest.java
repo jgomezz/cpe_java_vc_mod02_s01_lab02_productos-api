@@ -12,6 +12,7 @@ public record ProductoRequest(
         @NotNull(message = "El precio es obligatorio")
         @DecimalMin(value = "0.0", inclusive = false, message = "El precio debe ser mayor que 0") BigDecimal precio,
         @NotNull(message = "El stock es obligatorio")
-        @Min(value = 0, message = "El stock no puede ser negativo") Integer stock) {
+        @Min(value = 0, message = "El stock no puede ser negativo") Integer stock,
+        @NotNull Long categoriaId) {
 
     }

@@ -18,6 +18,7 @@ public interface ProductoMapper {
      * @return
      */
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "categoria", ignore = true)
     Producto toEntity(ProductoRequest request);
 
     /**
@@ -26,6 +27,7 @@ public interface ProductoMapper {
      * @param producto el objeto Producto a convertir
      * @return el objeto ProductoResponse resultante
      */
+    @Mapping(target = "categoria", source = "categoria.nombre")
     ProductoResponse toResponse(Producto producto);
 
     /**
