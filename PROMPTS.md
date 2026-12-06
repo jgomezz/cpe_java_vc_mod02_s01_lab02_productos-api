@@ -12,3 +12,9 @@ Implementar el endpoint PUT /api/productos/{id} para actualizar un producto. Deb
 ProductoRequest validado con @Valid, responder 404 si el id no existe y devolver 200 con el ProductoResponse actualizado. Indicame los pasos a seguir y los codigos que debo         
 agregar. Recuerda no hacer ningun cambio en el proyecto sin mi autorizacion  
 ```
+
+## Prompt 3 - Actualizacion con la base de datos
+```
+Vuelve a leer el archivo PROYECTO.md donde se definen la caracteristica del proyecto, esta información se debe usar en todas las conversaciones futuras de este
+proyecto. Despueés de leer el archivo, hazme un resumen de las "la base de datos"
+```
