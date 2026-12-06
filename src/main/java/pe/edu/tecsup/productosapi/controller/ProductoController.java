@@ -73,4 +73,16 @@ public class ProductoController {
                                                        @Valid @RequestBody ProductoRequest request) {
         return ResponseEntity.ok(service.actualizar(id, request));
     }
+
+    /**
+     * Busca productos con stock bajo
+     * @param minimo
+     * @return
+     */
+    @GetMapping("/stock-bajo")
+    public List<ProductoResponse> stockBajo(
+            @RequestParam(defaultValue = "5") int minimo) {
+        return service.stockBajo(minimo);
+    }
+
 }

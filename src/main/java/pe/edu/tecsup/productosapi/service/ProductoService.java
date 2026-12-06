@@ -111,4 +111,17 @@ public class ProductoService {
         return mapper.toResponse(actualizado);
     }
 
+    /**
+     * Busca productos con stock bajo
+     *
+     * @param minimo el stock mínimo para considerar un producto como "bajo"
+     * @return una lista de respuestas de productos con stock bajo
+     */
+    public List<ProductoResponse> stockBajo(int minimo) {
+        return repository.buscarConStockBajo(minimo).stream()
+                .map(mapper::toResponse)
+                .toList();
+    }
+
+
 }

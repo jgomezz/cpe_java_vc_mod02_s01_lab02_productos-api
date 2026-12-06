@@ -184,7 +184,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:8080/api/productos?page=1",
+          "raw": "http://localhost:8080/api/productos?categoriaId=3",
           "protocol": "http",
           "host": [
             "localhost"
@@ -196,8 +196,44 @@
           ],
           "query": [
             {
-              "key": "page",
-              "value": "1"
+              "key": "categoriaId",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2.6. Listar productos : bajo stock",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Laptop Lenovo\",\n  \"precio\": 3499.90,\n  \"stock\": 10\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/productos/stock-bajo?minimo=2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "productos",
+            "stock-bajo"
+          ],
+          "query": [
+            {
+              "key": "minimo",
+              "value": "2"
             }
           ]
         }
