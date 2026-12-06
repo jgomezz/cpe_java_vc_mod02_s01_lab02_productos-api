@@ -4,7 +4,21 @@ spring:
   web:
     error:
       include-message: always
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/tiendavc
+    username: tiendavc
+    password: tiendavc123
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    open-in-view: false
+
+
+
 logging:
   level:
     root: INFO
     pe.edu.tecsup.productosapi: DEBUG
+
