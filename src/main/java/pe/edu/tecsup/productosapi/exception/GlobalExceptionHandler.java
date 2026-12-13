@@ -52,6 +52,23 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problema;
     }
 
+    /**
+     *  Manejador de excepción para ReglaNegocioException
+     * @param ex
+     * @return
+     */
+    @ExceptionHandler(ReglaNegocioException.class)
+    public ProblemDetail reglaNegocio(ReglaNegocioException ex) {
+        log.warn("Regla de negocio incumplida: {}", ex.getMessage());
+
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, ex.getMessage());
+
+        problema.setTitle("Regla de negocio incumplida");
+
+        return problema;
+    }
+
     @ExceptionHandler(Exception.class)
     public ProblemDetail inesperado(Exception ex) {
         log.error("Error no controlado", ex);

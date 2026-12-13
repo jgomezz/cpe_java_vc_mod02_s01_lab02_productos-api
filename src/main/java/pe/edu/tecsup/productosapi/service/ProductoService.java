@@ -4,10 +4,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 import pe.edu.tecsup.productosapi.dto.ProductoRequest;
 import pe.edu.tecsup.productosapi.dto.ProductoResponse;
 import pe.edu.tecsup.productosapi.exception.RecursoNoEncontradoException;
@@ -39,8 +37,11 @@ public class ProductoService {
     public ProductoResponse crear(ProductoRequest request) {
 
         Categoria categoria = categoriaRepository.findById(request.categoriaId())
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Categoría no encontrada"));
+                .orElseThrow(() -> {
+                    log.warn("Categoría {} no encontrada", request.categoriaId());
+                    return new RecursoNoEncontradoException(
+                            "Categoría " + request.categoriaId() + " no encontrada");
+                });
 
         Producto producto = mapper.toEntity(request);
         producto.setCategoria(categoria);
@@ -101,8 +102,8 @@ public class ProductoService {
         Producto producto = repository.findById(id)
                 .orElseThrow(() -> {
                     log.warn("Producto {} no encontrado para actualizar", id);
-                    return new ResponseStatusException(
-                            HttpStatus.NOT_FOUND, "Producto no encontrado");
+                    return new RecursoNoEncontradoException(
+                            "Producto " + id + " no encontrado");
                 });
 
         mapper.updateEntity(request, producto);

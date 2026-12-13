@@ -3,6 +3,8 @@ package pe.edu.tecsup.productosapi.service;
 import pe.edu.tecsup.productosapi.dto.PedidoRequest;
 import pe.edu.tecsup.productosapi.dto.PedidoResponse;
 import pe.edu.tecsup.productosapi.exception.ClienteNoEncontradoException;
+import pe.edu.tecsup.productosapi.exception.RecursoNoEncontradoException;
+import pe.edu.tecsup.productosapi.exception.ReglaNegocioException;
 import pe.edu.tecsup.productosapi.mapper.PedidoMapper;
 import pe.edu.tecsup.productosapi.model.Cliente;
 import pe.edu.tecsup.productosapi.model.DetallePedido;
@@ -45,10 +47,25 @@ public class PedidoService {
 
         BigDecimal totalAcumulado = BigDecimal.ZERO;
 
-        // 3. Procesar ítems y validar productos
+        // 3. Procesar ítems, validar productos y stock
         for (var itemReq : request.items()) {
             Producto producto = productoRepository.findById(itemReq.productoId())
-                    .orElseThrow(() -> new RuntimeException("Producto no encontrado: " + itemReq.productoId()));
+                    .orElseThrow(() -> {
+                        log.warn("Producto {} no encontrado", itemReq.productoId());
+                        return new RecursoNoEncontradoException(
+                                "Producto " + itemReq.productoId() + " no encontrado");
+                    });
+
+            if (producto.getStock() < itemReq.cantidad()) {
+                log.warn("Stock insuficiente para producto {}: disponible {}, solicitado {}",
+                        producto.getId(), producto.getStock(), itemReq.cantidad());
+                throw new ReglaNegocioException(
+                        "Stock insuficiente para el producto " + producto.getNombre()
+                        + ": disponible " + producto.getStock()
+                        + ", solicitado " + itemReq.cantidad());
+            }
+
+            producto.setStock(producto.getStock() - itemReq.cantidad());
 
             DetallePedido detalle = new DetallePedido();
             detalle.setProducto(producto);
