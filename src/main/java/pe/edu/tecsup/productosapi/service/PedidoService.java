@@ -2,6 +2,7 @@ package pe.edu.tecsup.productosapi.service;
 
 import pe.edu.tecsup.productosapi.dto.PedidoRequest;
 import pe.edu.tecsup.productosapi.dto.PedidoResponse;
+import pe.edu.tecsup.productosapi.exception.ClienteNoEncontradoException;
 import pe.edu.tecsup.productosapi.mapper.PedidoMapper;
 import pe.edu.tecsup.productosapi.model.Cliente;
 import pe.edu.tecsup.productosapi.model.DetallePedido;
@@ -34,7 +35,7 @@ public class PedidoService {
 
         // 1. Validar cliente
         Cliente cliente = clienteRepository.findById(request.clienteId())
-                .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
+                .orElseThrow(() -> new ClienteNoEncontradoException("Cliente " + request.clienteId() + " no encontrado"));
 
         // 2. Crear entidad base
         Pedido pedido = pedidoMapper.toEntity(request);

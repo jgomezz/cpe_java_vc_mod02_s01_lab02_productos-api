@@ -25,4 +25,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problema;
     }
 
+    @ExceptionHandler(ClienteNoEncontradoException.class)
+    public ProblemDetail clienteNoEncontrado(ClienteNoEncontradoException ex) {
+        log.warn("Cliente no encontrado", ex);
+
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND, ex.getMessage());
+
+        problema.setTitle("Cliente no encontrado");
+
+        return problema;
+    }
+
 }
