@@ -18,7 +18,6 @@ Proyecto de API REST con Spring Boot 4.1, Java 21 y Maven.
 - Relaciones @ManyToOne siempre con FetchType.LAZY.
 - MapStruct para convertir entre la entidad y los DTO.
 - Validaciones con Bean Validation y @Valid.
-- Errores con ResponseStatusException.
 - las trazas de la aplicacion se deben realizar con @Slf4j.
 - La configuración está en application.yaml.
 - @Transactional en el servicio; readOnly = true en las consultas.
