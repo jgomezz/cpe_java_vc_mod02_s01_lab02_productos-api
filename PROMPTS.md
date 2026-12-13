@@ -66,3 +66,13 @@ Procede con los cambios sugeridos
 Vuelve a leer el archivo PROYECTO.md donde se definen la caracteristica del proyecto, esta información se debe usar en todas las conversaciones futuras de este
 proyecto. Despueés de leer el archivo, hazme un resumen de las "los errores", "documentación" y "perfiles"
 ```
+
+## Prompt 6 - Refactorización de la gestión de errores
+```
+- Se desea usar la exception RecursoNoEncontradoException si el producto o pedido no existe, y ClienteNoEncontradoException si el cliente no existe.
+Refactoriza el código para que los controladores no capturen excepciones y se usen
+- Se desea usar ReglaNegocioException cuando no exista el stock suficente para un producto en el pedido. 
+Refactoriza el código para que los controladores no capturen excepciones y se usen
+- Muestra los cambios a realizar. NO HACER NINGUN CAMBIO  
+
+```
