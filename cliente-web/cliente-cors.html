@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cliente de prueba de CORS</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+        h1 { font-size: 1.4rem; }
+        fieldset { border: 1px solid #bbb; border-radius: 6px; margin-bottom: 1rem; padding: 1rem; }
+        legend { font-weight: bold; padding: 0 .4rem; }
+        label { display: inline-block; margin: .2rem .8rem .2rem 0; }
+        input { padding: .3rem; }
+        button { padding: .45rem .9rem; margin: .3rem .4rem .3rem 0; cursor: pointer; }
+        code { background: #f1f1f1; padding: .1rem .3rem; border-radius: 3px; }
+        #estado { font-weight: bold; margin: .8rem 0 .4rem; }
+        #estado.ok { color: #375623; }
+        #estado.error { color: #7b2d46; }
+        pre { background: #1e1e1e; color: #e8e8e8; padding: 1rem; border-radius: 6px; overflow: auto; min-height: 6rem; }
+    </style>
+</head>
+<body>
+<h1>Cliente de prueba de CORS</h1>
+<p>Esta página se sirve desde <code id="origen"></code> y llama a la API, que está en otro origen.
+    El navegador solo entrega la respuesta si la API autoriza este origen.</p>
+
+
+<fieldset>
+    <legend>API</legend>
+    <label>Dirección base <input id="base" size="32" value="http://localhost:8080"></label>
+</fieldset>
+
+
+<fieldset>
+    <legend>Petición simple (GET)</legend>
+    <button id="btnListar">Listar productos</button>
+    <label>Id <input id="idProducto" type="number" value="1" min="1" style="width:5rem"></label>
+    <button id="btnBuscar">Consultar producto</button>
+</fieldset>
+
+
+<fieldset>
+    <legend>Petición con verificación previa (POST con JSON)</legend>
+    <label>Nombre <input id="nombre" value="Parlante Bluetooth"></label>
+    <label>Precio <input id="precio" type="number" step="0.01" value="159.90" style="width:6rem"></label>
+    <label>Stock <input id="stock" type="number" value="15" style="width:5rem"></label>
+    <label>Categoría <input id="categoriaId" type="number" value="2" style="width:5rem"></label>
+    <br>
+    <button id="btnCrear">Crear producto</button>
+</fieldset>
+
+
+<div id="estado">Sin peticiones todavía.</div>
+<pre id="salida"></pre>
+
+
+<script>
+    const estado = document.getElementById("estado");
+    const salida = document.getElementById("salida");
+    document.getElementById("origen").textContent = location.origin;
+
+
+    function base() {
+        return document.getElementById("base").value.trim().replace(/\/$/, "");
+    }
+
+
+    async function llamar(metodo, ruta, cuerpo) {
+        const url = base() + ruta;
+        estado.className = "";
+        estado.textContent = metodo + " " + url + " ...";
+        salida.textContent = "";
+        const opciones = { method: metodo, headers: {} };
+        if (cuerpo) {
+            opciones.headers["Content-Type"] = "application/json";
+            opciones.body = JSON.stringify(cuerpo);
+        }
+        try {
+            const respuesta = await fetch(url, opciones);
+            const texto = await respuesta.text();
+            estado.className = respuesta.ok ? "ok" : "error";
+            estado.textContent = metodo + " " + url + " → " + respuesta.status + " " + respuesta.statusText;
+            try {
+                salida.textContent = JSON.stringify(JSON.parse(texto), null, 2);
+            } catch (e) {
+                salida.textContent = texto;
+            }
+        } catch (error) {
+            // El navegador no entrega detalles de un bloqueo por CORS al código de la página.
+            estado.className = "error";
+            estado.textContent = metodo + " " + url + " → el navegador no entregó la respuesta";
+            salida.textContent =
+                "No se pudo leer la respuesta: " + error.message + "\n\n" +
+                "Causas posibles:\n" +
+                "  1. La API no autoriza el origen " + location.origin + " (CORS).\n" +
+                "  2. La API no está en ejecución o la dirección base es incorrecta.\n\n" +
+                "Abra las herramientas del navegador (F12), pestaña Console, para ver el motivo exacto.";
+        }
+    }
+
+
+    document.getElementById("btnListar").addEventListener("click", () =>
+        llamar("GET", "/api/productos?size=5"));
+
+
+    document.getElementById("btnBuscar").addEventListener("click", () =>
+        llamar("GET", "/api/productos/" + document.getElementById("idProducto").value));
+
+
+    document.getElementById("btnCrear").addEventListener("click", () =>
+        llamar("POST", "/api/productos", {
+            nombre: document.getElementById("nombre").value,
+            precio: Number(document.getElementById("precio").value),
+            stock: Number(document.getElementById("stock").value),
+            categoriaId: Number(document.getElementById("categoriaId").value)
+        }));
+</script>
+</body>
+</html>

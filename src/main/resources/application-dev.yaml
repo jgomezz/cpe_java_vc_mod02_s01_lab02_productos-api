@@ -6,3 +6,9 @@ logging:
   level:
     root: INFO
     pe.edu.tecsup.productosapi: DEBUG
+
+
+app:
+  cors:
+    allowed-origins: http://localhost:63342
+
