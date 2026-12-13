@@ -52,6 +52,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problema;
     }
 
+    @ExceptionHandler(Exception.class)
+    public ProblemDetail inesperado(Exception ex) {
+        log.error("Error no controlado", ex);
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "Ocurrió un error inesperado. Intente nuevamente.");
+        problema.setTitle("Error interno");
+        return problema;
+    }
+
 
     @Override
     protected @Nullable ResponseEntity<Object>
