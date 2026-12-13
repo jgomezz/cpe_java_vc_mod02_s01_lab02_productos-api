@@ -17,8 +17,14 @@ agregar. Recuerda no hacer ningun cambio en el proyecto sin mi autorizacion
 
 # SESIÓN 2
 
-## Prompt 3 - Actualizacion con la base de datos
+## Prompt 3 - Actualización con la base de datos
 ```
 Vuelve a leer el archivo PROYECTO.md donde se definen la caracteristica del proyecto, esta información se debe usar en todas las conversaciones futuras de este
 proyecto. Despueés de leer el archivo, hazme un resumen de las "la base de datos"
+```
+## Prompt 4 - Creación de nuevo endpoint para pedidos
+```
+Lee el archivo de migracion V3__pedidos.sql, crea las entidades JPA : Cliente, Pedido y Detalle Pedido  y sus respectivos JPA Repositorios.
+Cada Pedido tienes una lista de DetallePedido con mappedBy, cascade ALL y orphanRemoval, y un metodo agregarDetall que mantenga sincronizado el Pedido con el DetallePedido.
+Muestra los cambios a realizar. NO HACER NINGUN CAMBIO  
 ```
