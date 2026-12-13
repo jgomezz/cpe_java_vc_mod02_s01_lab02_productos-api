@@ -1,9 +1,9 @@
 spring:
   application:
     name: cpe_java_vc_mod02_s01_lab02_productos-api
-  web:
-    error:
-      include-message: always
+
+  profiles:
+    default: dev
 
   datasource:
     url: jdbc:mysql://localhost:3306/tiendavc
@@ -12,13 +12,9 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
-    show-sql: true
     open-in-view: false
 
 logging:
-  level:
-    root: INFO
-    pe.edu.tecsup.productosapi: DEBUG
   file:
     name: logs/productos-api.log
   logback:
