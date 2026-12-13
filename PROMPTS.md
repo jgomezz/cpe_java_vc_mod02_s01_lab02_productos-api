@@ -33,3 +33,28 @@ Muestra los cambios a realizar. NO HACER NINGUN CAMBIO
 Procede con los cambios y no modifiques ninguna migración.
 
 ```
+
+
+```
+Implementar el endpoint POST /api/pedidos. La petición de creación de un pedido es :
+```
+{
+  "clienteId": 1,
+  "items": [
+    { "productoId": 1, "cantidad": 2 },
+    { "productoId": 5, "cantidad": 1 }
+  ]
+}
+```
+Donde clienteId es el id del cliente. Cada item tiene el productoId y la cantidad. 
+El endpoint debe crear un pedido con sus detalles, validar que el cliente y los productos existan, 
+y devolver el pedido creado con su id y fecha de creacion. 
+Indica los pasos a seguir y los codigos que debo agregar. 
+Recuerda no hacer ningun cambio en el proyecto sin mi autorizacion
+
+```
+
+
+```
+Procede con los cambios sugeridos
+```
