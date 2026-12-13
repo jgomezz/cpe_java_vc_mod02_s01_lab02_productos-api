@@ -83,7 +83,8 @@ public class ProductoService {
                 .map(mapper::toResponse)
                 .orElseThrow(() -> {
                     log.warn("Producto {} no encontrado", id);
-                    return new RecursoNoEncontradoException("Producto " + id + " no encontrado");
+                    return new RecursoNoEncontradoException(
+                            "Producto " + id + " no encontrado");
                 });
 
     }
