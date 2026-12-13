@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import pe.edu.tecsup.productosapi.dto.ProductoRequest;
 import pe.edu.tecsup.productosapi.dto.ProductoResponse;
+import pe.edu.tecsup.productosapi.exception.RecursoNoEncontradoException;
 import pe.edu.tecsup.productosapi.mapper.ProductoMapper;
 import pe.edu.tecsup.productosapi.model.Categoria;
 import pe.edu.tecsup.productosapi.model.Producto;
@@ -82,8 +83,7 @@ public class ProductoService {
                 .map(mapper::toResponse)
                 .orElseThrow(() -> {
                     log.warn("Producto {} no encontrado", id);
-                    return new ResponseStatusException(
-                            HttpStatus.NOT_FOUND, "Producto no encontrado");
+                    return new RecursoNoEncontradoException("Producto " + id + " no encontrado");
                 });
 
     }
