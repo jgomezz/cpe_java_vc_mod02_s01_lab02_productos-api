@@ -10,3 +10,9 @@ logging:
 app:
   cors:
     allowed-origins: https://tienda.example.com
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

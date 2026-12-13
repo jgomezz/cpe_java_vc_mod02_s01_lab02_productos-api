@@ -16,6 +16,17 @@ import pe.edu.tecsup.productosapi.service.ProductoService;
 
 import java.util.List;
 
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.http.ProblemDetail;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name = "Productos", description = "Catálogo de productos")
+
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/productos")
@@ -40,6 +51,7 @@ public class ProductoController {
      *
      * @return
      */
+    @Operation(summary = "Lista los productos con paginación y filtros")
     @GetMapping
     public Page<ProductoResponse> listar(
             @RequestParam(required = false) String nombre,
