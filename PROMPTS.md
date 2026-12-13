@@ -28,3 +28,8 @@ Lee el archivo de migracion V3__pedidos.sql, crea las entidades JPA : Cliente, P
 Cada Pedido tienes una lista de DetallePedido con mappedBy, cascade ALL y orphanRemoval, y un metodo agregarDetall que mantenga sincronizado el Pedido con el DetallePedido.
 Muestra los cambios a realizar. NO HACER NINGUN CAMBIO  
 ```
+
+```
+Procede con los cambios y no modifiques ninguna migración.
+
+```
