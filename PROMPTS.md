@@ -58,3 +58,11 @@ Recuerda no hacer ningun cambio en el proyecto sin mi autorizacion
 ```
 Procede con los cambios sugeridos
 ```
+
+# SESIÓN 3
+
+## Prompt 5 - Actualización con gestion de errores, documentaciones y perfiles
+```
+Vuelve a leer el archivo PROYECTO.md donde se definen la caracteristica del proyecto, esta información se debe usar en todas las conversaciones futuras de este
+proyecto. Despueés de leer el archivo, hazme un resumen de las "los errores", "documentación" y "perfiles"
+```

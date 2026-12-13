@@ -24,7 +24,23 @@ Proyecto de API REST con Spring Boot 4.1, Java 21 y Maven.
 - @Transactional en el servicio; readOnly = true en las consultas.
 - Evitar consultas N+1 con @EntityGraph o join fetch.
 
-
 ## Reglas de trabajo
 - Antes de modificar archivos, explicar los cambios y esperar confirmación.
 - Después de cada cambio, compilar con ./mvnw compile.
+
+## Errores
+- Los servicios lanzan RecursoNoEncontradoException (404), ClienteNoEncontradoException (404) o
+  ReglaNegocioException (409). No usar ResponseStatusException.
+- GlobalExceptionHandler convierte las excepciones en ProblemDetail.
+- Los controladores no capturan excepciones.
+
+## Documentación
+- Solo activar Swagger en el perfil dev. En prod, desactivarlo.
+- Solo activar OpenAPI en el perfil dev. En prod, desactivarlo.
+
+## Perfiles
+- Se usan perfiles dev y prod. El perfil dev es el predeterminado.
+- Cada perfil tiene su propia configuración en application-dev.yaml y application-prod.yaml.
+- La configuración de la base de datos se encuentra en application.yaml 
+- La definicion del perfil por defecto se encuentra en application.yaml
+
