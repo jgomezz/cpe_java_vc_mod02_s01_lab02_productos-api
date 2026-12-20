@@ -23,7 +23,7 @@ import java.util.List;
 @Transactional(readOnly = true)
 public class ProductoService {
 
-    private final ProductoRepository repository;
+    private final ProductoRepository productoRepository;
     private final CategoriaRepository categoriaRepository;
     private final ProductoMapper mapper;
 
@@ -46,7 +46,7 @@ public class ProductoService {
         Producto producto = mapper.toEntity(request);
         producto.setCategoria(categoria);
 
-        Producto guardado = repository.save(producto);
+        Producto guardado = productoRepository.save(producto);
         log.info("Producto creado: {}", guardado);
 
         return mapper.toResponse(guardado);
@@ -63,11 +63,11 @@ public class ProductoService {
         Page<Producto> pagina;
 
         if (nombre != null && !nombre.isBlank()) {
-            pagina = repository.findByNombreContainingIgnoreCase(nombre, pageable);
+            pagina = productoRepository.findByNombreContainingIgnoreCase(nombre, pageable);
         } else if (categoriaId != null) {
-            pagina = repository.findByCategoriaId(categoriaId, pageable);
+            pagina = productoRepository.findByCategoriaId(categoriaId, pageable);
         } else {
-            pagina = repository.findAll(pageable);
+            pagina = productoRepository.findAll(pageable);
         }
 
         return pagina.map(mapper::toResponse);
@@ -80,7 +80,7 @@ public class ProductoService {
      * @return
      */
     public ProductoResponse buscar(Long id) {
-        return repository.findById(id)
+        return productoRepository.findById(id)
                 .map(mapper::toResponse)
                 .orElseThrow(() -> {
                     log.warn("Producto {} no encontrado", id);
@@ -99,7 +99,7 @@ public class ProductoService {
      */
     @Transactional
     public ProductoResponse actualizar(Long id, ProductoRequest request) {
-        Producto producto = repository.findById(id)
+        Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> {
                     log.warn("Producto {} no encontrado para actualizar", id);
                     return new RecursoNoEncontradoException(
@@ -107,7 +107,7 @@ public class ProductoService {
                 });
 
         mapper.updateEntity(request, producto);
-        Producto actualizado = repository.save(producto);
+        Producto actualizado = productoRepository.save(producto);
         log.info("Producto actualizado: {}", actualizado.getId());
 
         return mapper.toResponse(actualizado);
@@ -120,7 +120,7 @@ public class ProductoService {
      * @return una lista de respuestas de productos con stock bajo
      */
     public List<ProductoResponse> stockBajo(int minimo) {
-        return repository.buscarConStockBajo(minimo).stream()
+        return productoRepository.buscarConStockBajo(minimo).stream()
                 .map(mapper::toResponse)
                 .toList();
     }

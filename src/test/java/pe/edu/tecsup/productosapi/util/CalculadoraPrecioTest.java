@@ -20,17 +20,17 @@ class CalculadoraPrecioTest {
 
     @BeforeEach
     void setUp() {
-        log.info("Inicializando CalculadoraPrecioTest");
+       // log.info("Inicializando CalculadoraPrecioTest");
     }
 
     @AfterEach
     void tearDown() {
-        log.info("Finalizando CalculadoraPrecioTest");
+        // log.info("Finalizando CalculadoraPrecioTest");
     }
 
     @Test
     void aplicarDescuento() {
-        log.info("Ejecutando CalculadoraPrecioTest");
+        // log.info("Ejecutando CalculadoraPrecioTest");
 
         // 1. Preparar
         BigDecimal PRECIO_ESPERADO = new BigDecimal("90.00");
