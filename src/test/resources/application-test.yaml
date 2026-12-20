@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/tiendavc_test
+    username: tiendavc
+    password: tiendavc123
+  jpa:
+    show-sql: false
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173
