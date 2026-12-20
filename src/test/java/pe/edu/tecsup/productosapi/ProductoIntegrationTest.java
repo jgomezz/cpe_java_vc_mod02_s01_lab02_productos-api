@@ -53,6 +53,7 @@ public class ProductoIntegrationTest {
 
 
         Producto guardado = productoRepository.findById(idCreado.longValue()).orElseThrow();
+
         assertThat(guardado.getNombre()).isEqualTo("Auriculares Bluetooth");
         assertThat(guardado.getStock()).isEqualTo(15);
         assertThat(productoRepository.count()).isEqualTo(totalInicial + 1);
