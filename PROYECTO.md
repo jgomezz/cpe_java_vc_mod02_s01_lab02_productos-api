@@ -43,3 +43,9 @@ Proyecto de API REST con Spring Boot 4.1, Java 21 y Maven.
 - La configuración de la base de datos se encuentra en application.yaml 
 - La definicion del perfil por defecto se encuentra en application.yaml
 
+## Pruebas de Software
+- El proyecto usa Spring Boot 4: @MockitoBean (no @MockBean) y @WebMvcTest del paquete org.springframework.boot.webmvc.test.autoconfigure.
+- Servicios: JUnit 5 y Mockito con @ExtendWith(MockitoExtension.class), sin levantar Spring.
+- Controladores: @WebMvcTest con MockMvc y el servicio simulado.
+- Aserciones con AssertJ. Cada prueba tiene al menos una aserción sobre un valor concreto; los valores esperados se escriben a mano.
+- La cobertura de las pruebas se realizar con JaCoCo

@@ -95,3 +95,13 @@ Busca en todo el proyecto los usos de ResponseStatusException.
   No hacer ningun cambio en el codigo, solo muestrate los fragmentos de codigo a cambiar.
 
 ```
+## Prompt 9 - Actualización con pruebas
+```
+Vuelve a leer el archivo PROYECTO.md donde se definen la caracteristica del proyecto, esta información se debe usar en todas las conversaciones futuras de este
+proyecto. Despueés de leer el archivo, hazme un resumen de "Pruebas de Software"
+```
+
+## Prompt 10 - Uniformar librerias para pruebas con AssertJ
+```
+Revisa que en todas las clases de pruebas se este usando AssertJ. En caso haya clases que no lo esten usando, dame una propuesta para migrarlas, solo si fuera necesario. No hagas cambios en el codigo fuente.
+```
