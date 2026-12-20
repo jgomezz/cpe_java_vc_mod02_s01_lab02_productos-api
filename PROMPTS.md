@@ -76,3 +76,9 @@ Refactoriza el código para que los controladores no capturen excepciones y se u
 - Muestra los cambios a realizar. NO HACER NINGUN CAMBIO  
 
 ```
+
+
+## Prompt 7 - Evaluar el uso de ResponseStatusException
+```
+Busca en todo el proyecto los usos de ResponseStatusException.
+```
