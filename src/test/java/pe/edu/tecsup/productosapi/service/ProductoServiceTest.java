@@ -5,9 +5,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import pe.edu.tecsup.productosapi.dto.ProductoRequest;
 import pe.edu.tecsup.productosapi.dto.ProductoResponse;
 import pe.edu.tecsup.productosapi.exception.RecursoNoEncontradoException;
 import pe.edu.tecsup.productosapi.mapper.ProductoMapper;
+import pe.edu.tecsup.productosapi.model.Categoria;
 import pe.edu.tecsup.productosapi.model.Producto;
 import pe.edu.tecsup.productosapi.repository.CategoriaRepository;
 import pe.edu.tecsup.productosapi.repository.ProductoRepository;
@@ -18,6 +20,7 @@ import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -106,5 +109,25 @@ class ProductoServiceTest {
                 //.hasMessageContaining("Producto 999 no encontrado");
     }
 
+    void crearProductoConSuCategoria() {
+        ProductoRequest request = new ProductoRequest(
+                "Mouse", new BigDecimal("59.90"), 10, 2L);
+        Categoria accesorios = new Categoria();
+        accesorios.setId(2L);
+        accesorios.setNombre("Accesorios");
+        Producto nuevo = producto(null, "Mouse");
+        Producto guardado = producto(15L, "Mouse");
+
+        when(categoriaRepository.findById(2L)).thenReturn(Optional.of(accesorios));
+        when(productoMapper.toEntity(request)).thenReturn(nuevo);
+        when(productoRepository.save(nuevo)).thenReturn(guardado);
+        when(productoMapper.toResponse(guardado)).thenReturn(respuesta(15L, "Mouse"));
+
+        ProductoResponse resultado = productoService.crear(request);
+
+        assertThat(resultado.id()).isEqualTo(15L);
+        assertThat(nuevo.getCategoria()).isSameAs(accesorios);
+        verify(productoRepository).save(nuevo);
+    }
 
 }
