@@ -6,6 +6,7 @@ import java.math.RoundingMode;
 public class CalculadoraPrecio {
 
     public BigDecimal aplicarDescuento(BigDecimal precio, int porcentaje) {
+        // porcentaje = porcentaje + 1; // Ajustar el porcentaje para calcular el descuento correctamente
         if (porcentaje < 0 || porcentaje > 100) {
             throw new IllegalArgumentException(
                     "El porcentaje debe estar entre 0 y 100");
