@@ -13,10 +13,11 @@ import pe.edu.tecsup.productosapi.repository.CategoriaRepository;
 import pe.edu.tecsup.productosapi.repository.ProductoRepository;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -69,10 +70,27 @@ class ProductoServiceTest {
         assertThat(resultado.nombre()).isEqualTo(NOMBRE_ESPERADO);
     }
 
+    @Test
+    void stockBajoObtenerProductos() {
 
+        // 1. Preparar - Configurar el comportamiento del mock
+        int MINIMO = 5;
+        Producto mouse = producto(1L, "Mouse");
+        Producto teclado = producto(2L, "Teclado");
 
+        // Intercepcion de Mockito
+        when(productoRepository.buscarConStockBajo(MINIMO)).thenReturn(List.of(mouse, teclado));
+        when(productoMapper.toResponse(mouse)).thenReturn(respuesta(1L, "Mouse"));
+        when(productoMapper.toResponse(teclado)).thenReturn(respuesta(2L, "Teclado"));
 
+        // 2. Ejecutar
+        List<ProductoResponse> resultado = productoService.stockBajo(MINIMO);
 
+        // 3. Verificar
+        assertThat(resultado).hasSize(2);
+        assertThat(resultado.get(0).nombre()).isEqualTo("Mouse");
+        assertThat(resultado.get(1).nombre()).isEqualTo("Teclado");
+    }
 
     @Test
     void buscarProductoQueNoExiste() {

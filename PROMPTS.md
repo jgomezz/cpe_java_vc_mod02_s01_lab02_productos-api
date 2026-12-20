@@ -82,3 +82,16 @@ Refactoriza el código para que los controladores no capturen excepciones y se u
 ```
 Busca en todo el proyecto los usos de ResponseStatusException.
 ```
+
+# Semana ;04
+
+## Prompt 8
+
+```
+  Agregar a ProductoServiceTest la prueba stockBajoObtenerProductos. Configure el repositorio para que
+  buscarConStockBajo(5) devuelva una lista con dos productos y compruebe que el servicio devuelve dos elementos.  
+  Tome como modelo la prueba buscarProductoQueExiste. Considerar que el servicio convierte cada producto con el mapper, 
+  así que también debe configurar mapper.toResponse(...) para cada uno. 
+  No hacer ningun cambio en el codigo, solo muestrate los fragmentos de codigo a cambiar.
+
+```
